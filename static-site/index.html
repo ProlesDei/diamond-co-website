@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="font-display-variable font-sans-variable">
+  <head>
+    <meta charSet="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="preload" as="image" imageSrcSet="images/diamond-hero-img-400x500.jpg 400w, images/diamond-hero-img-800x1000.jpg 800w, images/diamond-hero-img-1600x1600.jpg 1600w, images/diamond-hero-img-2400x2400.jpg 2400w" imageSizes="(max-width: 759px) 100vw, min(calc(60vw - 8px), 856px)" fetchPriority="high"/>
+    <title>Diamond &amp; Co.</title>
+    <link rel="stylesheet" href="css/site.css"/>
+    <link rel="icon" href="data:,"/>
+  </head>
+  <body>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Diamond & Co","telephone":"7781231234","openingHours":[]}</script><a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header-header">
+      <nav class="site-header-nav" aria-label="Main"><a class="site-header-link" href="catalog/">Catalog</a><a class="site-header-link" href="studio/">Studio</a><a class="site-header-link" href="contact/">Contact</a></nav><a class="site-header-mark" href="./">Diamond &amp; Co.</a><a href="#book" class="site-header-link site-header-book">Book a free consultation</a><button class="site-header-menuButton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </header>
+    <div id="menu" class="phone-menu-menu"><a class="phone-menu-link" href="catalog/">Catalog</a><a class="phone-menu-link" href="studio/">Studio</a>
+      <div class="phone-menu-small"><a href="contact/">Contact</a><a href="faq/">Questions</a></div><a href="#book" class="button-button button-primary phone-menu-book">Book a free consultation</a>
+      <p class="phone-menu-micro">Pick a time online</p>
+    </div>
+    <main id="main">
+      <div id="home-loader" class="home-loader-loader" role="status">
+        <div class="home-loader-stage"><svg class="home-loader-mark" viewBox="0 12 120 88" aria-hidden="true"><defs><clipPath id="home-loader-stone"><path d="M38 20 H82 L112 40 L60 92 L8 40 Z"></path></clipPath><linearGradient id="home-loader-light" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFF6DE" stop-opacity="0"></stop><stop offset=".5" stop-color="#FFF6DE" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFF6DE" stop-opacity="0"></stop></linearGradient></defs><g clip-path="url(#home-loader-stone)"><rect class="home-loader-glint" x="-40" y="0" width="40" height="100" fill="url(#home-loader-light)"></rect></g><g class="home-loader-lines"><path class="home-loader-outline" d="M60 92 L8 40 L38 20 H60" pathLength="1"></path><path class="home-loader-outline" d="M60 92 L112 40 L82 20 H60" pathLength="1"></path><path class="home-loader-girdle" d="M8 40 H112"></path><path class="home-loader-facets home-loader-crown" d="M38 20 L23 40 M38 20 L47 40 M60 20 L47 40 M60 20 L73 40 M82 20 L73 40 M82 20 L97 40" pathLength="1"></path><path class="home-loader-facets home-loader-pavilion" d="M23 40 L60 92 M47 40 L60 92 M73 40 L60 92 M97 40 L60 92" pathLength="1"></path></g></svg>
+          <div class="home-loader-words"><span class="home-loader-name" aria-hidden="true"><span class="home-loader-letter" style="--i:0">D</span><span class="home-loader-letter" style="--i:1">i</span><span class="home-loader-letter" style="--i:2">a</span><span class="home-loader-letter" style="--i:3">m</span><span class="home-loader-letter" style="--i:4">o</span><span class="home-loader-letter" style="--i:5">n</span><span class="home-loader-letter" style="--i:6">d</span> <span class="home-loader-letter" style="--i:8">&amp;</span> <span class="home-loader-letter" style="--i:10">C</span><span class="home-loader-letter" style="--i:11">o</span><span class="home-loader-letter" style="--i:12">.</span></span><span class="home-loader-rule" aria-hidden="true"></span><span class="home-loader-label"><span class="home-loader-hidden">Diamond &amp; Co. </span>Loading</span></div>
+        </div><span hidden="">
+        <script>
+(() => {
+  const loader = document.getElementById('home-loader')
+  let closed = false
+  let revealed = false
+  let failsafe = 0
+  const close = () => {
+    closed = true
+    loader.removeAttribute('data-loading')
+    loader.removeAttribute('data-leaving')
+    clearTimeout(failsafe)
+  }
+  // Armed before the page hides, so no later error can keep it hidden.
+  failsafe = setTimeout(close, 7800)
+  // A page restored from the back/forward cache must not come back hidden.
+  addEventListener('pageshow', (event) => event.persisted && close())
+  const started = performance.now()
+  let seen = false
+  try {
+    seen = sessionStorage.getItem('home-intro') === 'seen'
+    sessionStorage.setItem('home-intro', 'seen')
+  } catch {}
+  const still =
+    loader.getAttribute('data-motion') === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches
+  loader.setAttribute('data-intro', still ? 'still' : seen ? 'short' : 'full')
+  loader.setAttribute('data-loading', '')
+  const leave = () => {
+    if (closed) return
+    loader.setAttribute('data-leaving', '')
+    loader.addEventListener('animationend', (event) => event.target === loader && close())
+    setTimeout(close, 900)
+  }
+  const reveal = () => {
+    if (revealed || closed) return
+    revealed = true
+    clearTimeout(deadline)
+    document.removeEventListener('DOMContentLoaded', waitForPhotos)
+    const intro = still || seen ? 0 : 1600 - (performance.now() - started)
+    setTimeout(leave, Math.max(intro, 0))
+  }
+  const waitForPhotos = () => {
+    const { clientWidth, clientHeight } = document.documentElement
+    const photos = Array.from(document.images).filter((photo) => {
+      if (photo.id === 'home-hero-image') return true
+      const { top, right, bottom, left, width, height } = photo.getBoundingClientRect()
+      return width > 0 && height > 0 && right > 0 && bottom > 0 && left < clientWidth && top < clientHeight
+    })
+    Promise.allSettled(photos.map((photo) => photo.decode())).then(reveal)
+  }
+  const deadline = setTimeout(reveal, 5000)
+  document.addEventListener('DOMContentLoaded', waitForPhotos)
+})()
+</script></span>
+      </div>
+      <section id="hero" class="hero-hero" aria-label="Introduction">
+        <h1 class="hero-headline">Made for<br/><em>one hand.</em></h1>
+        <div class="hero-photo"><img id="home-hero-image" src="images/diamond-hero-img-800x1000.jpg" srcSet="images/diamond-hero-img-400x500.jpg 400w, images/diamond-hero-img-800x1000.jpg 800w, images/diamond-hero-img-1600x1600.jpg 1600w, images/diamond-hero-img-2400x2400.jpg 2400w" alt="diamond-ring-custom-hero-img" width="3154" height="3154" sizes="(max-width: 759px) 100vw, min(calc(60vw - 8px), 856px)" fetchPriority="high" class="hero-image hero-studio"/>
+          <div class="hero-glow" aria-hidden="true"></div>
+        </div>
+        <p class="hero-headline hero-copy" aria-hidden="true">Made for<br/><em>one hand.</em></p>
+        <div class="hero-intro">
+          <p class="hero-lede">Custom engagement rings and heirloom redesigns, drawn with you. Start from a sketch, a photo or a stone you already have.</p>
+          <div class="hero-buttons"><a href="#book" id="hero-book" class="button-button button-primary hero-button">Book a free design consultation</a><a href="#commissions" class="button-button button-secondary hero-button">See the catalog</a></div>
+          <p class="hero-micro">15–30 minutes · Online · Free · No obligation</p>
+        </div>
+      </section>
+      <section id="facts" class="facts-facts" aria-label="At a glance">
+        <ul class="facts-list">
+          <li><b>The Render-First Promise:</b> approve the render before any metal is cut</li>
+          <li>Designed with you online</li>
+        </ul>
+      </section>
+      <section id="commissions" class="commissions-section" aria-labelledby="commissions-heading">
+        <div class="commissions-head">
+          <div>
+            <p class="commissions-eyebrow">From the catalog</p>
+            <h2 id="commissions-heading" class="commissions-heading">Made for one person each</h2>
+          </div><a class="commissions-all" href="catalog/">See the whole catalog</a>
+        </div>
+        <ul class="commissions-pieces">
+          <li><a class="commissions-piece commissions-zoom" href="catalog/solitaire-engagement-eing/">
+            <div class="commissions-photo"><img alt="diamond-ring-bling" loading="lazy" width="8254" height="5502" decoding="async" class="commissions-studio" style="color:transparent" sizes="(max-width: 759px) 266px, (max-width: 899px) 50vw, 25vw" srcSet="images/diamond_ring_shutterstock-400x500.jpg 256w, images/diamond_ring_shutterstock-400x500.jpg 384w, images/diamond_ring_shutterstock-800x1000.jpg 640w, images/diamond_ring_shutterstock-800x1000.jpg 750w, images/diamond_ring_shutterstock-1600x1066.jpg 828w, images/diamond_ring_shutterstock-1600x1066.jpg 1080w, images/diamond_ring_shutterstock-1600x1066.jpg 1200w, images/diamond_ring_shutterstock-2400x1600.jpg 1920w, images/diamond_ring_shutterstock-2400x1600.jpg 2048w, images/diamond_ring_shutterstock-2400x1600.jpg 3840w" src="images/diamond_ring_shutterstock-2400x1600.jpg"/></div>
+            <h3 class="commissions-name">Solitaire Engagement Ring</h3>
+            <ul class="commissions-materials">
+              <li><span class="commissions-dot" style="background:#C9A24D" aria-hidden="true"></span>18k yellow gold</li>
+              <li>Elongated solitaire, 4 Prong</li>
+            </ul></a>
+          </li>
+        </ul>
+      </section>
+      <section id="bench" class="home-bench-section" aria-labelledby="bench-heading">
+        <div class="home-bench-hinge">
+          <div>
+            <p class="home-bench-eyebrow">Studio</p>
+            <h2 class="home-bench-heading" id="bench-heading">Start with <em>your idea.</em></h2>
+            <p class="home-bench-lede">Share a sketch or a photo, or tell us about a stone you want to reuse. We draw the piece with you online, in the metal you choose.</p>
+          </div>
+          <div class="hinge-plates">
+            <figure class="hinge-figure">
+              <div class="hinge-plate"><img alt="diamond-ring-daylight" loading="lazy" width="2400" height="1802" decoding="async" class="hinge-daylight" style="color:transparent" sizes="(max-width: 759px) 45vw, 25vw" srcSet="images/diamond-ring-daylight-400x500.jpg 256w, images/diamond-ring-daylight-400x500.jpg 384w, images/diamond-ring-daylight-800x1000.jpg 640w, images/diamond-ring-daylight-800x1000.jpg 750w, images/diamond-ring-daylight-1600x1201.jpg 828w, images/diamond-ring-daylight-1600x1201.jpg 1080w, images/diamond-ring-daylight-1600x1201.jpg 1200w, images/diamond-ring-daylight-2400x1802.jpg 1920w, images/diamond-ring-daylight-2400x1802.jpg 2048w, images/diamond-ring-daylight-2400x1802.jpg 3840w" src="images/diamond-ring-daylight-2400x1802.jpg"/></div>
+            </figure>
+            <div class="hinge-ampersand" aria-hidden="true">&amp;</div>
+            <figure class="hinge-figure">
+              <div class="hinge-plate"><img alt="jewlery-making-process" loading="lazy" width="5184" height="3456" decoding="async" class="hinge-daylight" style="color:transparent" sizes="(max-width: 759px) 45vw, 25vw" srcSet="images/ring-making-process-400x500.jpg 256w, images/ring-making-process-400x500.jpg 384w, images/ring-making-process-800x1000.jpg 640w, images/ring-making-process-800x1000.jpg 750w, images/ring-making-process-1600x1067.jpg 828w, images/ring-making-process-1600x1067.jpg 1080w, images/ring-making-process-1600x1067.jpg 1200w, images/ring-making-process-2400x1600.jpg 1920w, images/ring-making-process-2400x1600.jpg 2048w, images/ring-making-process-2400x1600.jpg 3840w" src="images/ring-making-process-2400x1600.jpg"/></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="goldsmith" class="goldsmith-section" aria-labelledby="goldsmith-heading">
+        <div class="goldsmith-inner">
+          <div>
+            <p class="goldsmith-eyebrow">Meet your designer</p>
+            <h2 class="goldsmith-heading" id="goldsmith-heading">Andy</h2>
+            <p class="goldsmith-credential">Designer</p>
+          </div>
+        </div>
+      </section>
+      <section id="process" class="process-section" aria-labelledby="process-heading">
+        <p class="process-eyebrow">How a commission works</p>
+        <h2 class="process-heading" id="process-heading">From a conversation <em>to your hand.</em></h2>
+        <p class="process-lede">About 2–4 weeks in all.</p>
+        <ol class="process-steps" role="list">
+          <li class="process-step">
+            <h3 class="process-stepName">Consult</h3>
+            <p class="process-time">15–30 minutes online, free</p>
+            <p class="process-stepText">You leave with a sketch, a firm quote and a timeline.</p>
+          </li>
+          <li class="process-step">
+            <h3 class="process-stepName">Design</h3>
+            <p class="process-time">Render in 1–4 days</p>
+            <p class="process-stepText">The timing depends on how complex the piece is. You approve the sketches and render before any metal is cut.</p>
+          </li>
+          <li class="process-step">
+            <h3 class="process-stepName">Craft</h3>
+            <p class="process-time">About 1–2 weeks</p>
+            <p class="process-stepText">Made in 14k to 24k gold.</p>
+          </li>
+          <li class="process-step">
+            <h3 class="process-stepName">Delivered</h3>
+            <p class="process-time">Three ways to get your ring</p>
+            <p class="process-stepText">Choose insured shipping, studio pickup by appointment, or a private handover appointment. We share the studio address after you book your pickup. We include care advice for your piece.</p>
+          </li>
+        </ol>
+        <div class="process-worries">
+          <div class="process-worry">
+            <h3 class="process-worryName">What it costs</h3>
+            <p class="process-worryText">Engagement rings from $2,000, with a firm quote at your consultation, before you commit.</p>
+          </div>
+          <div class="process-worry">
+            <h3 class="process-worryName">Their ring size</h3>
+            <p class="process-worryText">Don’t know it? Most people don’t. We’ll help you find it without spoiling the surprise.</p>
+          </div>
+        </div>
+      </section>
+      <section id="questions" class="questions-section" aria-labelledby="questions-heading">
+        <div class="questions-layout">
+          <div>
+            <p class="questions-eyebrow">Before you trust us with it</p>
+            <h2 class="questions-heading" id="questions-heading">Fair questions, <em>plain answers.</em></h2>
+          </div>
+          <div>
+            <details class="questions-item" open="">
+              <summary class="questions-summary">Will it still be my stone?</summary>
+              <div class="questions-answer">
+                <p>Yes. We photograph and measure it with you before work starts, and you keep the record.</p>
+              </div>
+            </details>
+            <details class="questions-item">
+              <summary class="questions-summary">How do I know it will be what I asked for?</summary>
+              <div class="questions-answer">
+                <p>The Render-First Promise: you approve a drawing and a render before any metal is cut. Changes to the render are included.</p>
+              </div>
+            </details>
+            <details class="questions-item">
+              <summary class="questions-summary">What if I don’t like the design?</summary>
+              <div class="questions-answer">
+                <p>We redraw it. If it still isn’t right, you can decide whether to go ahead.</p>
+              </div>
+            </details>
+            <details class="questions-item">
+              <summary class="questions-summary">How long will it take?</summary>
+              <div class="questions-answer">
+                <p>About 2–4 weeks in all. After your online consultation, the render takes 1–4 days, depending on how complex the piece is. Making takes about 1–2 weeks.</p>
+              </div>
+            </details>
+            <details class="questions-item">
+              <summary class="questions-summary">Will I be pushed to go ahead?</summary>
+              <div class="questions-answer">
+                <p>No. The online consultation is free and takes 15–30 minutes. You get a firm quote before you commit.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="booking-book" id="book" aria-labelledby="book-heading">
+        <div class="booking-inner">
+          <div class="booking-intro">
+            <p class="booking-eyebrow">Your free consultation</p>
+            <h2 class="booking-heading" id="book-heading">Talk with <em>Andy.</em></h2>
+            <p class="booking-lead">Meet online for a free 15–30 minute consultation. You leave with a direction for your sketch, a price range and a timeline, whether or not you go ahead.</p>
+            <dl class="booking-visit">
+              <dt>When</dt>
+              <dd>Tuesday to Saturday, 10 am to 5 pm<br/>By appointment</dd>
+              <dt>Lead time</dt>
+              <dd>About 2-4 weeks to your hand</dd>
+            </dl>
+          </div>
+          <div class="booking-panel">
+            <form class="book-form" method="get" action="https://example.com/replace-with-your-calendly-link">
+              <h3 class="book-formHeading">Book a free consultation</h3>
+              <p class="book-formIntro">Add your name and email, then pick a time on Calendly.</p>
+              <fieldset class="book-group">
+                <legend>You</legend>
+                <div class="booking-field"><label class="booking-label" for="book-name">Your name</label><input class="book-control" autoComplete="name" id="book-name" name="name" required=""/></div>
+                <div class="booking-field"><label class="booking-label" for="book-email">Email</label><input class="book-control" type="email" autoComplete="email" inputMode="email" id="book-email" name="email" required=""/></div>
+              </fieldset>
+              <div class="book-promise">
+                <p class="book-promiseHeading">The Render-First Promise</p>
+                <p>You approve a drawing and a render before any metal is cut.</p>
+              </div><button class="button-button button-primary book-submit" type="submit">Choose a time</button>
+              <p class="book-after">Next, you pick a time on Calendly. Nothing is charged until you agree.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="trust-section" aria-labelledby="trust-heading">
+        <div class="trust-inner">
+          <div>
+            <h2 class="trust-heading" id="trust-heading">Know what happens <em>at the bench.</em></h2>
+            <p class="trust-lede">A custom piece takes about 2–4 weeks. If you have a proposal date in mind, share it when you book.</p>
+          </div>
+          <div class="trust-promises">
+            <div>
+              <h3>The Render-First Promise</h3>
+              <p>See your piece from every side and approve the render before any metal is cut.</p>
+            </div>
+          </div>
+          <div class="trust-gallery"><img alt="jewlery-making-process" loading="lazy" width="5184" height="3456" decoding="async" class="trust-photo" style="color:transparent" sizes="45vw" srcSet="images/ring-making-process-400x500.jpg 384w, images/ring-making-process-800x1000.jpg 640w, images/ring-making-process-800x1000.jpg 750w, images/ring-making-process-1600x1067.jpg 828w, images/ring-making-process-1600x1067.jpg 1080w, images/ring-making-process-1600x1067.jpg 1200w, images/ring-making-process-2400x1600.jpg 1920w, images/ring-making-process-2400x1600.jpg 2048w, images/ring-making-process-2400x1600.jpg 3840w" src="images/ring-making-process-2400x1600.jpg"/><img alt="diamond-ring-bling" loading="lazy" width="8254" height="5502" decoding="async" class="trust-photo" style="color:transparent" sizes="45vw" srcSet="images/diamond_ring_shutterstock-400x500.jpg 384w, images/diamond_ring_shutterstock-800x1000.jpg 640w, images/diamond_ring_shutterstock-800x1000.jpg 750w, images/diamond_ring_shutterstock-1600x1066.jpg 828w, images/diamond_ring_shutterstock-1600x1066.jpg 1080w, images/diamond_ring_shutterstock-1600x1066.jpg 1200w, images/diamond_ring_shutterstock-2400x1600.jpg 1920w, images/diamond_ring_shutterstock-2400x1600.jpg 2048w, images/diamond_ring_shutterstock-2400x1600.jpg 3840w" src="images/diamond_ring_shutterstock-2400x1600.jpg"/></div>
+        </div>
+      </section>
+      <section class="final-consultation-section" aria-labelledby="final-consultation-heading">
+        <div class="final-consultation-inner">
+          <h2 class="final-consultation-heading" id="final-consultation-heading">Ready to start <em>your piece?</em></h2>
+          <p class="final-consultation-lede">Bring a photo, a sketch or just an idea. In a free 15–30 minute online consultation, you get a direction for your sketch, a price range and a timeline. Decide later whether to go ahead.</p><a href="#book" class="button-button button-inverse final-consultation-button">Book a free consultation</a>
+        </div>
+      </section>
+      <div class="home-booking-bar-bar"><a href="#book" class="button-button button-primary home-booking-bar-button">Book a free consultation</a>
+        <p class="home-booking-bar-micro">Pick a time online</p>
+      </div>
+    </main>
+    <footer class="footer-footer">
+      <div class="footer-columns">
+        <div>
+          <p class="footer-mark">Diamond &amp; Co.</p>
+          <p>Private jewellers. Custom design only.</p>
+        </div>
+        <nav aria-label="Pages">
+          <h2 class="footer-heading">Pages</h2>
+          <ul class="footer-list">
+            <li><a href="catalog/">Catalog</a></li>
+            <li><a href="studio/">Studio</a></li>
+            <li><a href="contact/">Contact</a></li>
+            <li><a href="faq/">Questions</a></li>
+            <li><a href="#book">Book a free consultation</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="footer-heading">The studio</h2>
+          <p>Tuesday to Saturday, 10 am to 5 pm<br/>By appointment</p>
+          <p class="footer-fact"><a class="footer-phone" href="tel:7781231234">7781231234</a></p>
+        </div>
+      </div>
+      <div class="footer-base"><span>© 2026 Diamond &amp; Co.</span><a class="footer-privacy" href="privacy/">Privacy</a></div>
+    </footer>
+    <script src="js/site.js" defer></script>
+  </body>
+</html>
