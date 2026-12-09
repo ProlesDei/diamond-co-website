@@ -1,6 +1,7 @@
 // Export the running site to plain static files in static-site/.
 //
-//   node scripts/export-static.mjs <site-url> <out-dir> <media-dir> <calendly-link>
+//   PLAYWRIGHT_MODULE=<path to playwright/index.mjs> \
+//     node scripts/export-static.mjs <site-url> <out-dir> <media-dir> <calendly-link>
 //
 // <site-url> is a production run of this app (`pnpm build && pnpm start`) with the content loaded.
 // <media-dir> holds the media files flat, by file name. The export keeps the rendered HTML and CSS,
@@ -11,25 +12,18 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import path from 'node:path'
 
 const [base, outDir, mediaDir, calendly] = process.argv.slice(2)
-if (!base || !outDir || !mediaDir || !calendly) {
-  console.error('usage: node scripts/export-static.mjs <site-url> <out-dir> <media-dir> <calendly-link>')
+if (!base || !outDir || !mediaDir || !calendly || !process.env.PLAYWRIGHT_MODULE) {
+  console.error('usage: PLAYWRIGHT_MODULE=<path to playwright/index.mjs> node scripts/export-static.mjs <site-url> <out-dir> <media-dir> <calendly-link>')
   process.exit(2)
 }
 const root = path.resolve(import.meta.dirname, '..')
-
-// Start clean, but keep the hand-written README and the font licences.
-if (existsSync(outDir)) {
-  for (const entry of readdirSync(outDir)) {
-    if (entry === 'README.md') continue
-    if (entry === 'fonts') {
-      for (const font of readdirSync(path.join(outDir, entry))) {
-        if (font.endsWith('.ttf')) rmSync(path.join(outDir, entry, font))
-      }
-      continue
-    }
-    rmSync(path.join(outDir, entry), { recursive: true })
-  }
+// The out dir gets emptied, so it must be a folder of its own inside this repo, such as static-site.
+const out = path.resolve(outDir)
+if (path.dirname(out) !== root || ['.git', 'src', 'scripts', 'node_modules', 'media'].includes(path.basename(out))) {
+  console.error(`export-static: the out dir must be a new folder at the repo root, such as static-site; got ${outDir}`)
+  process.exit(2)
 }
+
 
 const fetchText = async (url) => {
   const response = await fetch(url)
@@ -152,6 +146,8 @@ buildPrefixMap([css, ...raw.values(), notFoundHtml], raw.get('/'))
 for (const [, prefix, name] of css.matchAll(/\.(_?[A-Za-z0-9_-]{6})_variable\{--font-([a-z]+)/g)) fontClasses.set(prefix, `font-${name}`)
 css = rename(css)
 
+// Every page and the CSS are fetched by now, so a server error leaves the old folder in place.
+cleanOut()
 mkdirSync(path.join(outDir, 'css'), { recursive: true })
 writeFileSync(path.join(outDir, 'css/site.css'), `${css.replace(/\}(?=[^\n])/g, '}\n')}\n`)
 
@@ -189,7 +185,10 @@ function rewrite(html, { prefix, route }) {
   out = out.replace(/ data-nimg="1"/g, '')
   // Photos.
   out = out.replace(/\/api\/media\/file\/([^"\s,]+)/g, (_, file) => {
-    images.add(decodeURIComponent(file))
+    const name = decodeURIComponent(file)
+    // Only bare file names, so page text can't point the copy outside the media folder.
+    if (name !== path.basename(name) || name.startsWith('.')) throw new Error(`refusing photo path ${name}`)
+    images.add(name)
     return `${prefix}images/${file}`
   })
   // Links between pages.
@@ -312,3 +311,18 @@ for (const file of images) {
 }
 
 console.log(JSON.stringify({ pages: pages.length + 2, images: images.size, fonts: [...fontFiles.values()], classes: Object.fromEntries(prefixMap) }, null, 1))
+
+// Start clean, but keep the hand-written README and the font licences.
+function cleanOut() {
+  if (!existsSync(outDir)) return
+  for (const entry of readdirSync(outDir)) {
+    if (entry === 'README.md') continue
+    if (entry === 'fonts') {
+      for (const font of readdirSync(path.join(outDir, entry))) {
+        if (font.endsWith('.ttf')) rmSync(path.join(outDir, entry, font))
+      }
+      continue
+    }
+    rmSync(path.join(outDir, entry), { recursive: true })
+  }
+}
